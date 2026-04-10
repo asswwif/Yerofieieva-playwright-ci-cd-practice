@@ -1,0 +1,14 @@
+import { test, expect } from '@playwright/test'
+import { MyFormPage } from '../pages/MyFormPage'
+
+test('Користувач може успішно зареєструватися (POM)', async ({ page }) => {
+    const myForm = new MyFormPage(page)
+
+    await myForm.goto()
+    
+    const dynamicEmail = `margarita_test_${Date.now()}@gmail.com`
+    
+    await myForm.register('Маргарита', dynamicEmail, 'Pass123&!', 'Жінка')
+
+    await expect(myForm.successMessage).toBeVisible()
+})
